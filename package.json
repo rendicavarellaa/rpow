@@ -1,0 +1,31 @@
+{
+  "name": "rpow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A self-contained Reusable Proof-of-Work tribute: server, Ed25519-signed tokens, SQLite ledger, and a CLI miner.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "server": "node --enable-source-maps dist/server/main.js",
+    "mine": "node --enable-source-maps dist/miner/main.js",
+    "dev:server": "tsx watch src/server/main.ts",
+    "dev:mine": "tsx src/miner/main.ts",
+    "test": "node --test --import tsx/esm src/**/*.test.ts"
+  },
+  "dependencies": {
+    "@noble/ed25519": "^2.1.0",
+    "@noble/hashes": "^1.4.0",
+    "better-sqlite3": "^11.3.0",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.7.4",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.2"
+  }
+}
